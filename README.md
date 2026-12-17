@@ -22,7 +22,7 @@ It cleans a noisy scan, separates the digits, and classifies each one.
 
 ```bash
 git clone https://github.com/<your-username>/handwritten-digit-recognition.git
-cd handwritten-digit-recognition
+cd HandwrittenDigitRecognition
 python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -e ".[dev]"
 
@@ -63,7 +63,7 @@ Adaptive thresholding is what rescues uneven lighting; median filtering helps wi
 
 ## Report
 
-The project report (IEEE two-column format) is in [`docs/`](docs/).
+The project report is in [`docs/`](docs/): a Word version in IEEE two-column format and a plain-language PDF.
 
 ## License
 MIT
