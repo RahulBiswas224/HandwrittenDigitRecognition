@@ -28,7 +28,7 @@ pip install -e ".[dev]"
 
 python scripts/train.py                                                # downloads MNIST, trains the SVM (~1-2 min), saves models/hog_svm.joblib
 python scripts/recognize.py test_images/my_scan.png                    # flat scan, e.g. "5 digits found -> 40291"
-python scripts/recognize.py test_images/photo.jpg --photo --out stages.png   # phone photo of a sheet on a table
+python scripts/recognize.py test_images/my_scan.jpg --photo --out stages.png   # phone photo of a sheet on a table
 ```
 
 Add `--baselines` to `train.py` to also compare kNN and MLP, and run `python scripts/evaluate_pipeline.py` for the noise-robustness experiment. Run `pytest` for the unit tests.
