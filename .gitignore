@@ -6,3 +6,7 @@ __pycache__/
 data/*.gz
 models/*.joblib
 .DS_Store
+
+publish_to_github.sh
+test_images/stages.png
+test_images/my_scan[1-8].jpg
