@@ -22,14 +22,15 @@ It cleans a noisy scan, separates the digits, and classifies each one.
 
 ```bash
 git clone https://github.com/<your-username>/handwritten-digit-recognition.git
-cd HandwrittenDigitRecognition
+cd handwritten-digit-recognition
 python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -e ".[dev]"
 
-python scripts/train.py                  # downloads MNIST, trains the SVM (~1 min), saves models/hog_svm.joblib
+python scripts/train.py                  # downloads MNIST, trains the SVM (~1-2 min), saves models/hog_svm.joblib
 python scripts/recognize.py my_scan.png  # prints the digits found, e.g. "5 digits found -> 40291"
+python scripts/recognize.py photo.jpg --photo --out stages.png   # phone photo of a sheet on a table
 ```
-Add `--baselines` to `train.py` to also compare kNN and MLP, and run `python scripts/evaluate_pipeline.py` for the noise-robustness experiment. Run `pytest` for the 5 unit tests.
+Add `--baselines` to `train.py` to also compare kNN and MLP, and run `python scripts/evaluate_pipeline.py` for the noise-robustness experiment. Run `pytest` for the unit tests.
 
 ## Results (measured with this code)
 
@@ -44,26 +45,36 @@ Add `--baselines` to `train.py` to also compare kNN and MLP, and run `python scr
 
 **End-to-end character accuracy on 150 synthetic noisy forms (1,800 digits per condition)**
 
-| Condition | Full pipeline | Otsu only |
+| Condition | Full pipeline | Otsu only (no denoising) |
 |---|---|---|
-| Clean | 96.78 | 96.50 |
-| Salt & pepper 10 % | 96.67 | 95.17 |
-| Gaussian σ = 25 | 96.67 | 96.39 |
-| Uneven light 45 % | 96.56 | **42.00** |
-| Combined | 96.61 | 95.67 |
+| Clean | 96.89 | 96.17 |
+| Salt & pepper 10 % | 96.56 | **29.89** |
+| Gaussian σ = 25 | 96.33 | 96.17 |
+| Uneven light 45 % | 97.11 | **73.56** |
+| Combined | 96.67 | 89.50 |
 
-Adaptive thresholding is what rescues uneven lighting; median filtering helps with heavy impulse noise.
+Median filtering is what rescues heavy salt-and-pepper noise, and adaptive thresholding is what rescues uneven lighting.
+
+**Real photo tests (two images, phone photos of paper on a patterned cloth):**
+
+| Photo | Truth | Read by `--photo` |
+|---|---|---|
+| 7 digits in two lines | 4738102 | 7738102 (6 of 7; the open-top 4 became a 7) |
+| 1 large digit, faint writing showing through the page and notes on the neighbouring page | 3 | 3 (correct) |
+
+The photo-mode settings were tuned while looking at these two images, so this is a demonstration, not an independent benchmark.
 
 ## Limitations
 
 * Digits only (0–9). Letters need EMNIST training data.
 * Forms are synthetic, made from MNIST digits; real scans may score lower.
-* Touching digits merge into one component and are not split; broken strokes can create extra glyphs (6 % of clean test forms).
-* Segmentation expects dark ink on a light page.
+* Touching digits merge into one component and are not split; broken strokes can create extra glyphs (4 of 150 clean test forms).
+* Segmentation expects dark ink on a light page. For photos use `--photo`, write with a thick dark pen, and fill the frame with plain paper.
+* MNIST has thick strokes, so thin pen strokes are thickened before classification; faint or unusual handwriting styles are still read less reliably.
 
 ## Report
 
-The project report is in [`docs/`](docs/): a Word version in IEEE two-column format and a plain-language PDF.
+The project report (IEEE two-column format) is in [`docs/`](docs/).
 
 ## License
 MIT

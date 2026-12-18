@@ -1,86 +1,86 @@
 {
   "clean": {
     "with_preprocessing": {
-      "char_accuracy": 96.77777777777777,
-      "form_exact": 68.66666666666667,
-      "segmentation_ok": 94.0
+      "char_accuracy": 96.88888888888889,
+      "form_exact": 67.33333333333333,
+      "segmentation_ok": 97.33333333333333
     },
     "baseline_otsu_only": {
-      "char_accuracy": 96.5,
-      "form_exact": 69.33333333333333,
-      "segmentation_ok": 92.0
+      "char_accuracy": 96.16666666666667,
+      "form_exact": 60.666666666666664,
+      "segmentation_ok": 97.33333333333333
     }
   },
   "salt&pepper 2%": {
     "with_preprocessing": {
-      "char_accuracy": 96.72222222222221,
-      "form_exact": 70.0,
-      "segmentation_ok": 93.33333333333333
+      "char_accuracy": 96.83333333333334,
+      "form_exact": 68.0,
+      "segmentation_ok": 97.33333333333333
     },
     "baseline_otsu_only": {
-      "char_accuracy": 96.11111111111111,
-      "form_exact": 67.33333333333333,
-      "segmentation_ok": 92.0
+      "char_accuracy": 93.55555555555556,
+      "form_exact": 42.666666666666664,
+      "segmentation_ok": 98.0
     }
   },
   "salt&pepper 5%": {
     "with_preprocessing": {
-      "char_accuracy": 96.72222222222221,
-      "form_exact": 70.0,
-      "segmentation_ok": 93.33333333333333
+      "char_accuracy": 96.66666666666667,
+      "form_exact": 66.66666666666667,
+      "segmentation_ok": 97.33333333333333
     },
     "baseline_otsu_only": {
-      "char_accuracy": 95.83333333333334,
-      "form_exact": 66.0,
-      "segmentation_ok": 90.66666666666667
+      "char_accuracy": 77.77777777777779,
+      "form_exact": 5.333333333333333,
+      "segmentation_ok": 96.66666666666667
     }
   },
   "salt&pepper 10%": {
     "with_preprocessing": {
-      "char_accuracy": 96.66666666666667,
-      "form_exact": 70.66666666666667,
-      "segmentation_ok": 93.33333333333333
+      "char_accuracy": 96.55555555555554,
+      "form_exact": 66.0,
+      "segmentation_ok": 97.33333333333333
     },
     "baseline_otsu_only": {
-      "char_accuracy": 95.16666666666667,
-      "form_exact": 62.0,
-      "segmentation_ok": 88.66666666666667
+      "char_accuracy": 29.888888888888886,
+      "form_exact": 0.0,
+      "segmentation_ok": 71.33333333333333
     }
   },
   "gaussian sigma=25": {
     "with_preprocessing": {
-      "char_accuracy": 96.66666666666667,
-      "form_exact": 69.33333333333333,
-      "segmentation_ok": 93.33333333333333
+      "char_accuracy": 96.33333333333334,
+      "form_exact": 64.0,
+      "segmentation_ok": 97.33333333333333
     },
     "baseline_otsu_only": {
-      "char_accuracy": 96.38888888888889,
-      "form_exact": 68.0,
-      "segmentation_ok": 92.0
+      "char_accuracy": 96.16666666666667,
+      "form_exact": 60.666666666666664,
+      "segmentation_ok": 97.33333333333333
     }
   },
   "uneven light 45%": {
     "with_preprocessing": {
-      "char_accuracy": 96.55555555555554,
-      "form_exact": 68.0,
-      "segmentation_ok": 93.33333333333333
+      "char_accuracy": 97.11111111111111,
+      "form_exact": 71.33333333333333,
+      "segmentation_ok": 97.33333333333333
     },
     "baseline_otsu_only": {
-      "char_accuracy": 42.00000000000001,
-      "form_exact": 27.333333333333332,
-      "segmentation_ok": 38.0
+      "char_accuracy": 73.55555555555556,
+      "form_exact": 25.333333333333332,
+      "segmentation_ok": 39.333333333333336
     }
   },
   "combined": {
     "with_preprocessing": {
-      "char_accuracy": 96.61111111111111,
-      "form_exact": 68.66666666666667,
-      "segmentation_ok": 93.33333333333333
+      "char_accuracy": 96.66666666666667,
+      "form_exact": 67.33333333333333,
+      "segmentation_ok": 97.33333333333333
     },
     "baseline_otsu_only": {
-      "char_accuracy": 95.66666666666667,
-      "form_exact": 62.666666666666664,
-      "segmentation_ok": 92.0
+      "char_accuracy": 89.5,
+      "form_exact": 28.666666666666668,
+      "segmentation_ok": 98.66666666666667
     }
   }
 }
