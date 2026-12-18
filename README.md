@@ -36,7 +36,15 @@ HandwrittenDigitRecognition
 │       ├── segment.py
 │       └── synth.py
 ├── test_images
-│   └── my_scan.jpg
+│   ├── my_scan.jpg
+│   ├── my_scan1.jpg
+│   ├── my_scan2.jpg
+│   ├── my_scan3.jpg
+│   ├── my_scan4.jpg
+│   ├── my_scan5.jpg
+│   ├── my_scan6.jpg
+│   ├── my_scan7.jpg
+│   └── my_scan8.jpg
 ├── tests
 │   └── test_pipeline.py
 ├── .gitignore
@@ -67,9 +75,18 @@ source .venv/bin/activate          # Linux / macOS
 
 pip install -e ".[dev]"
 
-python scripts/train.py                                                        # downloads MNIST, trains SVM (~1-2 min), saves models/hog_svm.joblib
-python scripts/recognize.py test_images/my_scan.jpg                            # default (flat-scan) mode
+python scripts/train.py                                                                    # downloads MNIST, trains SVM (~1-2 min), saves models/hog_svm.joblib
+python scripts/recognize.py test_images/my_scan.jpg                                        # default (flat-scan) mode
 python scripts/recognize.py test_images/my_scan.jpg --photo --out test_images/stages.png   # phone photo mode + save binary mask
+```
+
+To run phone-photo recognition across all sample images in `test_images/` (Bash / Git Bash):
+
+```bash
+for f in test_images/my_scan*.jpg; do
+  echo "=== $f ==="
+  python scripts/recognize.py "$f" --photo
+done
 ```
 
 Add `--baselines` to `train.py` to also compare kNN and MLP, run `python scripts/evaluate_pipeline.py` for the noise-robustness experiment, and run `pytest` for the unit tests.
@@ -90,6 +107,8 @@ Add `--baselines` to `train.py` to also compare kNN and MLP, run `python scripts
 | Condition | Full pipeline | Otsu only (no denoising) |
 |---|---|---|
 | Clean | 96.89 | 96.17 |
+| Salt & pepper 2 % | 96.83 | 93.56 |
+| Salt & pepper 5 % | 96.67 | 77.78 |
 | Salt & pepper 10 % | 96.56 | **29.89** |
 | Gaussian σ = 25 | 96.33 | 96.17 |
 | Uneven light 45 % | 97.11 | **73.56** |
@@ -97,14 +116,15 @@ Add `--baselines` to `train.py` to also compare kNN and MLP, run `python scripts
 
 Median filtering is what rescues heavy salt-and-pepper noise, and adaptive thresholding is what rescues uneven lighting.
 
-**Real photo tests (two images, phone photos of paper on a patterned cloth):**
+**Real photo tests (three phone photos; additional samples `my_scan1.jpg`–`my_scan8.jpg` are in `test_images/`):**
 
 | Photo | Truth | Read by `--photo` |
 |---|---|---|
-| 7 digits in two lines | 4738102 | 7738102 (6 of 7; the open-top 4 became a 7) |
+| 7 digits in two lines (patterned cloth) | 4738102 | 7738102 (6 of 7; the open-top 4 became a 7) |
 | 1 large digit, faint writing showing through the page and notes on the neighbouring page | 3 | 3 (correct) |
+| 1 tall, narrow digit (474×1280 px) | 4 | 1 (vertical stem dominates after 28×28 scaling) |
 
-The photo-mode settings were tuned while looking at these two images, so this is a demonstration, not an independent benchmark.
+The photo-mode settings were tuned while looking at the first two images, so this is a demonstration, not an independent benchmark.
 
 ## Limitations
 
@@ -112,7 +132,7 @@ The photo-mode settings were tuned while looking at these two images, so this is
 - Forms are synthetic, made from MNIST digits; real scans may score lower.
 - Touching digits merge into one component and are not split; broken strokes can create extra glyphs (4 of 150 clean test forms).
 - Segmentation expects dark ink on a light page. For photos use `--photo`, write with a thick dark pen, and fill the frame with plain paper.
-- MNIST has thick strokes, so thin pen strokes are thickened before classification; faint or unusual handwriting styles are still read less reliably.
+- MNIST has thick strokes, so thin pen strokes are thickened before classification; faint, unusual, or very tall narrow handwriting styles (e.g., an elongated 4) are read less reliably.
 
 ## License
 
