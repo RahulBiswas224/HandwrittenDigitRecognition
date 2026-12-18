@@ -9,4 +9,3 @@ models/*.joblib
 
 publish_to_github.sh
 test_images/stages.png
-test_images/my_scan[1-8].jpg
