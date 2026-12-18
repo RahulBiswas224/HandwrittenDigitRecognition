@@ -65,7 +65,7 @@ HandwrittenDigitRecognition
 ## Quick start
 
 ```bash
-git clone [https://github.com/RahulBiswas224/HandwrittenDigitRecognition.git](https://github.com/RahulBiswas224/HandwrittenDigitRecognition.git)
+git clone https://github.com/RahulBiswas224/HandwrittenDigitRecognition.git
 cd HandwrittenDigitRecognition
 
 python -m venv .venv
