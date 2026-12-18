@@ -1,10 +1,10 @@
 # Handwritten Digit Recognition for Form Processing
 
-> Noise removal → binarization → digit segmentation → HOG + SVM classification. Built with OpenCV, scikit-image and scikit-learn.
+> Noise removal → binarization → digit segmentation → HOG + SVM classification. Built with OpenCV, scikit-image, and scikit-learn.
 
 ![Python](https://img.shields.io/badge/python-3.9%2B-blue) ![License](https://img.shields.io/badge/license-MIT-green)
 
-A complete pipeline that reads handwritten digits from scanned forms (Project 7: *Handwritten Digit and Character Recognition System*).
+A complete pipeline that reads handwritten digits from scanned forms and phone photos (Project 7: *Handwritten Digit and Character Recognition System*).
 It cleans a noisy scan, separates the digits, and classifies each one.
 
 ![pipeline](results/figure_pipeline.png)
@@ -13,23 +13,24 @@ It cleans a noisy scan, separates the digits, and classifies each one.
 
 | Stage | What it does | File |
 |---|---|---|
-| Preprocess | grayscale → median + Gaussian denoise → adaptive threshold → morphological open/close | `src/hwrec/preprocess.py` |
-| Segment | connected components → drop specks → reading order → 28×28 MNIST-style crops | `src/hwrec/segment.py` |
+| Preprocess | optional page crop (`--photo`) → grayscale → median + Gaussian denoise → adaptive threshold → morphological open/close | `src/hwrec/preprocess.py` |
+| Segment | connected components → drop specks & edge artifacts → reading order → 28×28 MNIST-style crops | `src/hwrec/segment.py` |
 | Features | HOG, 324 values per digit | `src/hwrec/features.py` |
 | Classify | RBF-SVM trained on MNIST | `scripts/train.py`, `src/hwrec/pipeline.py` |
 
 ## Quick start
 
 ```bash
-git clone https://github.com/<your-username>/handwritten-digit-recognition.git
+git clone [https://github.com/RahulBiswas224/HandwrittenDigitRecognition.git](https://github.com/RahulBiswas224/HandwrittenDigitRecognition.git)
 cd handwritten-digit-recognition
 python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -e ".[dev]"
 
-python scripts/train.py                  # downloads MNIST, trains the SVM (~1-2 min), saves models/hog_svm.joblib
-python scripts/recognize.py my_scan.png  # prints the digits found, e.g. "5 digits found -> 40291"
-python scripts/recognize.py photo.jpg --photo --out stages.png   # phone photo of a sheet on a table
+python scripts/train.py                                                # downloads MNIST, trains the SVM (~1-2 min), saves models/hog_svm.joblib
+python scripts/recognize.py test_images/my_scan.png                    # flat scan, e.g. "5 digits found -> 40291"
+python scripts/recognize.py test_images/photo.jpg --photo --out stages.png   # phone photo of a sheet on a table
 ```
+
 Add `--baselines` to `train.py` to also compare kNN and MLP, and run `python scripts/evaluate_pipeline.py` for the noise-robustness experiment. Run `pytest` for the unit tests.
 
 ## Results (measured with this code)
@@ -66,15 +67,16 @@ The photo-mode settings were tuned while looking at these two images, so this is
 
 ## Limitations
 
-* Digits only (0–9). Letters need EMNIST training data.
-* Forms are synthetic, made from MNIST digits; real scans may score lower.
-* Touching digits merge into one component and are not split; broken strokes can create extra glyphs (4 of 150 clean test forms).
-* Segmentation expects dark ink on a light page. For photos use `--photo`, write with a thick dark pen, and fill the frame with plain paper.
-* MNIST has thick strokes, so thin pen strokes are thickened before classification; faint or unusual handwriting styles are still read less reliably.
+- Digits only (0–9). Letters need EMNIST training data.
+- Forms are synthetic, made from MNIST digits; real scans may score lower.
+- Touching digits merge into one component and are not split; broken strokes can create extra glyphs (4 of 150 clean test forms).
+- Segmentation expects dark ink on a light page. For photos use `--photo`, write with a thick dark pen, and fill the frame with plain paper.
+- MNIST has thick strokes, so thin pen strokes are thickened before classification; faint or unusual handwriting styles are still read less reliably.
 
 ## Report
 
 The project report (IEEE two-column format) is in [`docs/`](docs/).
 
 ## License
+
 MIT
