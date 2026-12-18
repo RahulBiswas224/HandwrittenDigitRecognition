@@ -9,6 +9,42 @@ It cleans a noisy scan, separates the digits, and classifies each one.
 
 ![pipeline](results/figure_pipeline.png)
 
+## Project structure
+
+```text
+HandwrittenDigitRecognition
+├── data
+│   └── .gitkeep
+├── models
+│   └── .gitkeep
+├── results
+│   ├── classifier_results.json
+│   ├── figure_pipeline.png
+│   ├── figure_robustness.png
+│   └── pipeline_results.json
+├── scripts
+│   ├── evaluate_pipeline.py
+│   ├── recognize.py
+│   └── train.py
+├── src
+│   └── hwrec
+│       ├── __init__.py
+│       ├── data.py
+│       ├── features.py
+│       ├── pipeline.py
+│       ├── preprocess.py
+│       ├── segment.py
+│       └── synth.py
+├── test_images
+│   └── my_scan.jpg
+├── tests
+│   └── test_pipeline.py
+├── .gitignore
+├── LICENSE
+├── README.md
+└── pyproject.toml
+```
+
 ## Pipeline
 
 | Stage | What it does | File |
@@ -22,12 +58,12 @@ It cleans a noisy scan, separates the digits, and classifies each one.
 
 ```bash
 git clone [https://github.com/RahulBiswas224/HandwrittenDigitRecognition.git](https://github.com/RahulBiswas224/HandwrittenDigitRecognition.git)
-cd handwritten-digit-recognition
+cd HandwrittenDigitRecognition
 python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -e ".[dev]"
 
-python scripts/train.py                                                # downloads MNIST, trains the SVM (~1-2 min), saves models/hog_svm.joblib
-python scripts/recognize.py test_images/my_scan.png                    # flat scan, e.g. "5 digits found -> 40291"
+python scripts/train.py                                                        # downloads MNIST, trains the SVM (~1-2 min), saves models/hog_svm.joblib
+python scripts/recognize.py test_images/my_scan.jpg                            # flat scan, e.g. "5 digits found -> 40291"
 python scripts/recognize.py test_images/my_scan.jpg --photo --out stages.png   # phone photo of a sheet on a table
 ```
 
@@ -72,10 +108,6 @@ The photo-mode settings were tuned while looking at these two images, so this is
 - Touching digits merge into one component and are not split; broken strokes can create extra glyphs (4 of 150 clean test forms).
 - Segmentation expects dark ink on a light page. For photos use `--photo`, write with a thick dark pen, and fill the frame with plain paper.
 - MNIST has thick strokes, so thin pen strokes are thickened before classification; faint or unusual handwriting styles are still read less reliably.
-
-## Report
-
-The project report (IEEE two-column format) is in [`docs/`](docs/).
 
 ## License
 
