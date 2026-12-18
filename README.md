@@ -59,15 +59,20 @@ HandwrittenDigitRecognition
 ```bash
 git clone [https://github.com/RahulBiswas224/HandwrittenDigitRecognition.git](https://github.com/RahulBiswas224/HandwrittenDigitRecognition.git)
 cd HandwrittenDigitRecognition
-python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
+
+python -m venv .venv
+source .venv/bin/activate          # Linux / macOS
+# source .venv/Scripts/activate    # Windows (Git Bash)
+# .venv\Scripts\activate           # Windows (CMD / PowerShell)
+
 pip install -e ".[dev]"
 
-python scripts/train.py                                                        # downloads MNIST, trains the SVM (~1-2 min), saves models/hog_svm.joblib
-python scripts/recognize.py test_images/my_scan.jpg                            # flat scan, e.g. "5 digits found -> 40291"
-python scripts/recognize.py test_images/my_scan.jpg --photo --out stages.png   # phone photo of a sheet on a table
+python scripts/train.py                                                        # downloads MNIST, trains SVM (~1-2 min), saves models/hog_svm.joblib
+python scripts/recognize.py test_images/my_scan.jpg                            # default (flat-scan) mode
+python scripts/recognize.py test_images/my_scan.jpg --photo --out test_images/stages.png   # phone photo mode + save binary mask
 ```
 
-Add `--baselines` to `train.py` to also compare kNN and MLP, and run `python scripts/evaluate_pipeline.py` for the noise-robustness experiment. Run `pytest` for the unit tests.
+Add `--baselines` to `train.py` to also compare kNN and MLP, run `python scripts/evaluate_pipeline.py` for the noise-robustness experiment, and run `pytest` for the unit tests.
 
 ## Results (measured with this code)
 
